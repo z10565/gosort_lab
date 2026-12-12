@@ -3,7 +3,7 @@
 // SplitChunks implementation - https://stackoverflow.com/questions/35179656/slice-chunking-in-go
 // Used when SortChunks is implemented - https://www.geeksforgeeks.org/go-language/defer-keyword-in-golang/
 // https://www.geeksforgeeks.org/go-language/goroutines-concurrency-in-golang/
-// 
+
 package main
 
 package main
