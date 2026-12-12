@@ -3,6 +3,16 @@
 
 package main
 
+package main
+
+import (
+	"fmt"
+	"math"
+	"strconv"
+	"strings"
+	"sync"
+)
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
 	StudentName    = "Zarina"
@@ -14,10 +24,18 @@ const (
 // SortChunk (in given.go); merging is your own code.
 
 // ChunkCount returns how many chunks n numbers are split into:
-// ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
+// ceil(sqrt(n)), but never fewer than 4.     
+// AI (ChatGPT) - check the implementaion of ChunkCount based on the assignment formula
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	if n<= 16 {
+		return 4
+	}
+	root := int(math.Sqrt(float64(n)))
+	// round up if n isn't a perfect square
+	if uint64(root)*uint64(root) < uint64(n) {
+		root++
+	}
+	return root
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
