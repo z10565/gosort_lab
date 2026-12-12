@@ -39,10 +39,24 @@ func ChunkCount(n int) int {
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
-// Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
+// Chunk sizes differ by at most 1, and the larger chunks come first.  
+// AI (ChatGPT) - edit the implementation of SplitChunks using division and remainder
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	chunks := make([][]int, k)
+	base := len(nums) / k
+	extra := len(nums) % k
+	start := 0
+	for i := 0; i < k; i++ {
+		size := base
+		if i < extra {
+			size++
+		}
+		end := start + size
+		// limit each chunk's capacity to its length
+		chunks[i] = nums[start:end:end]
+		start = end
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
