@@ -1,6 +1,9 @@
 // Zarina Alliyarova - 251ADB103
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
-
+// ChatGPT conversation: https://chatgpt.com/share/6b1d6ddb-0854-83eb-b8c6-5f7355077b3f
+// SplitChunks implementation - https://stackoverflow.com/questions/35179656/slice-chunking-in-go
+// Used when SortChunks is implemented - https://www.geeksforgeeks.org/go-language/defer-keyword-in-golang/
+// https://www.geeksforgeeks.org/go-language/goroutines-concurrency-in-golang/
+// 
 package main
 
 package main
@@ -110,9 +113,15 @@ func SortChunks(chunks [][]int, sortFn func([]int)) {
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
-// nums itself must not change.                                        (grade 9)
+// nums itself must not change.    
+// AI (ChatGPT) - assist in implementation of ConcurrentSort that copies the input before sorting                                  
 func ConcurrentSort(nums []int) []int {
-	// TODO
+	copied := make([]int, len(nums))
+	copy(copied, nums)
+	k := ChunkCount(len(copied))
+	chunks := SplitChunks(copied, k)
+	SortChunks(chunks, SortChunk)
+	return MergeAll(chunks)
 	return nil
 }
 
