@@ -60,7 +60,7 @@ func SplitChunks(nums []int, k int) [][]int {
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.       
-// edit the implementation of MergeTwo using the required two-index merge
+// AI (ChatGPT) - edit the implementation of MergeTwo using the required two-index merge
 func MergeTwo(a, b []int) []int {
 	result := make([]int, 0, len(a)+len(b))
 	i, j := 0, 0
@@ -79,14 +79,23 @@ func MergeTwo(a, b []int) []int {
 	return result
 }
 
-// MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
+// MergeAll merges any number of sorted chunks into one sorted slice.  
+// AI (ChatGPT) - create implementation of MergeAll using balanced recursive merging
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	if len(chunks) == 0 {
+		return []int{}
+	}
+	if len(chunks) == 1 {
+		return MergeTwo(chunks[0], nil)
+	}
+	mid := len(chunks) / 2
+	left := MergeAll(chunks[:mid])
+	right := MergeAll(chunks[mid:])
+	return MergeTwo(left, right)
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
-// and returns only after all of them have finished.                   (grade 8)
+// WaitGroup pattern                 
 func SortChunks(chunks [][]int, sortFn func([]int)) {
 	// TODO
 }
