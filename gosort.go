@@ -6,8 +6,6 @@
 
 package main
 
-package main
-
 import (
 	"fmt"
 	"math"
@@ -20,7 +18,7 @@ import (
 const (
 	StudentName    = "Zarina"
 	StudentSurname = "Alliyarova"
-	StudentID      = "251ABD103"
+	StudentID      = "251ADB103"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -122,24 +120,32 @@ func ConcurrentSort(nums []int) []int {
 	chunks := SplitChunks(copied, k)
 	SortChunks(chunks, SortChunk)
 	return MergeAll(chunks)
-	return nil
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. 
+// AI (ChatGPT): prompt "check it ... and suggest what I can
+// write in README.md"; used to debug the ParseNumbers function.
 func ParseNumbers(text string) ([]int, error) {
-	var nums []int
-	lines := strings.Split(text, "\n")
-	for i, line := range lines {
-		line = string.TrimSpace(line)
-		if line == "" {
-			continue
-		}
-		n, err := strconv.Atoi(line)
-		if err != nil {
-			return nil, fmt.Error("line %d: invalid integer %q", i+1, line)
-			nums = append(nums, n)
-		}
-	}
-		return nums, nil
+    var nums []int
+    lines := strings.Split(text, "\n")
+
+    for i, line := range lines {
+        line = strings.TrimSpace(line)
+
+        if line == "" {
+            continue
+        }
+
+        n, err := strconv.Atoi(line)
+
+        if err != nil {
+            return nil, fmt.Errorf(
+                "line %d: invalid integer %q", i+1, line)
+        }
+
+        nums = append(nums, n)
+    }
+
+    return nums, nil
 }

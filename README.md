@@ -1,22 +1,78 @@
-# gosort-lite starter
+# Concurrent Chunk Sorting in Go
 
-Write your code in **`gosort.go`** only. The other Go files are replaced with
-these originals during grading.
+A concurrent integer sorting program developed as part of the Computer Systems programme at Riga Technical University (RTU).
 
-| File | What it is |
-|------|------------|
-| `gosort.go` | The 7 functions you write, plus your name constants. |
-| `given.go` | `SortChunk`: sorts one chunk. Do not edit. |
-| `main.go` | Runs your functions and prints every step. Do not edit. |
-| `public_test.go` | Sample tests, named by grade (`TestG4_...` to `TestG10_...`). |
-| `numbers.txt` | Example input for `go run . numbers.txt`. |
+## Overview
 
-```sh
-go test -race .                # run all sample tests
-go test -race -run TestG6 .    # only the grade-6 tests
-go run . -r 20                 # sort 20 random numbers and show the steps
-go run . numbers.txt           # sort the numbers in a file
-gofmt -w gosort.go             # format your code (needed for grade 10)
-```
+The project demonstrates concurrent programming in Go by dividing an integer slice into smaller chunks, sorting each chunk in a separate goroutine, and merging the sorted chunks into a single sorted slice.
 
-Grading runs more tests than these, so follow the rules in the assignment, not just the samples.
+## How It Works
+
+1. Calculate the required number of chunks using the rounded-up square root of the input size, with a minimum of four chunks.
+2. Divide the input into balanced chunks.
+3. Sort each chunk concurrently using goroutines.
+4. Synchronize goroutines using `sync.WaitGroup`.
+5. Merge the sorted chunks using a balanced recursive merging algorithm.
+
+The original input remains unchanged when using `ConcurrentSort`.
+
+## Implemented Functions
+
+| Function | Description |
+|---|---|
+| `ChunkCount` | Calculates the required number of chunks. |
+| `SplitChunks` | Divides the input into balanced chunks. |
+| `MergeTwo` | Merges two sorted slices. |
+| `MergeAll` | Recursively merges all sorted chunks. |
+| `SortChunks` | Sorts chunks concurrently using goroutines. |
+| `ConcurrentSort` | Implements the complete sorting process. |
+| `ParseNumbers` | Parses integers from text and handles invalid input. |
+
+## Technologies and Concepts
+
+- Go 1.22+
+- Goroutines and concurrency
+- Synchronization with `sync.WaitGroup`
+- Slices and memory management
+- Recursive algorithms
+- Error handling
+- Unit testing and race detection
+
+## Running the Program
+
+Sort 20 randomly generated integers:
+
+`go run . -r 20`
+
+Sort integers from the provided input file:
+
+`go run . numbers.txt`
+
+## Testing
+
+Run all public tests with the race detector enabled:
+
+`go test -race -v .`
+
+Format the source code:
+
+`gofmt -w gosort.go`
+
+## Development Process
+
+Each function was implemented and committed separately to document the development process and maintain a clear version history.
+
+## Resources
+
+- Course materials and starter code provided by RTU
+- Stack Overflow
+- GeeksforGeeks
+- ChatGPT — implementation assistance, explanations and debugging
+
+Detailed resource attribution is provided in `gosort.go`.
+
+## Author
+
+**Zarina Alliyarova**
+
+Computer Systems | Riga Technical University
